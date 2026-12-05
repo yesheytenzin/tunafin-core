@@ -6,4 +6,4 @@ case "${1:---check}" in
   --check) unset HC_UPDATE_DOCS ;;
   *) echo 'usage: sh scripts/docs.sh [--write|--check]' >&2; exit 2 ;;
 esac
-cargo test --locked -p herdr-core --test cli_docs
+cargo test --locked -p tunafin-core --test cli_docs

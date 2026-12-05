@@ -7,7 +7,7 @@ Templates do not install agents or configure their status reporting.
 
 ## Make a reviewer
 
-Save this as `~/.config/herdr-core/templates/reviewer.md` on Linux or macOS:
+Save this as `~/.config/tunafin-core/templates/reviewer.md` on Linux or macOS:
 
 ```markdown
 ---
@@ -21,7 +21,7 @@ If a parent assigned the review, report back with hc send.
 ```
 
 Use an installed interactive agent command. Put model choices and other agent options in that command.
-On Windows, templates live under `%APPDATA%\herdr-core\templates` by default.
+On Windows, templates live under `%APPDATA%\tunafin-core\templates` by default.
 Setting `XDG_CONFIG_HOME` changes the config home on either platform.
 
 ```sh

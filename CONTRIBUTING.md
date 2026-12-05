@@ -1,17 +1,18 @@
 # Contributing
 
-Report bugs and request features in [issues](https://github.com/herdrdev/herdr-core/issues). Discuss bigger changes there before writing a PR. Keep PRs small and add tests for behavior changes.
+Report bugs and request features in the project's issue tracker. Discuss bigger changes there before writing a PR. Keep PRs small and add tests for behavior changes.
 
 Core is an agent-neutral terminal runtime, not a multiplexer. We don't add per-agent integrations or hooks. Agent status comes only from OSC 7501; see [core's status docs](schema/README.md#status). Agent-specific status support belongs in the program or its integration, not core.
 
 ## Setup
 
+Run the submodule command from the repository root.
 Install Rust (CI pins 1.95.0), Zig 0.16.0, [just](https://just.systems/), and a C linker/toolchain for your OS. On Windows, use the MSVC toolchain and Git for Windows' `sh`.
 
 ```sh
 rustup component add rustfmt clippy
 cargo install cargo-deny --locked
-git submodule update --init --depth 1
+git submodule update --init --depth 1 vendor/ghostty
 ```
 
 On Linux and macOS, also install the target used to type-check Windows code:
@@ -23,7 +24,7 @@ rustup target add x86_64-pc-windows-msvc
 ## Checks
 
 ```sh
-cargo build --locked -p herdr-core
+cargo build --locked -p tunafin-core
 just check
 just docs-check
 ```

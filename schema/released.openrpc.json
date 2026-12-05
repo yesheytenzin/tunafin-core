@@ -1559,7 +1559,7 @@
     "license": {
       "name": "Apache-2.0"
     },
-    "title": "herdr-core",
+    "title": "tunafin-core",
     "version": "0.1.23"
   },
   "methods": [

@@ -1,28 +1,25 @@
-# herdr-core (`hc`)
+# tunafin-core (`hc`)
 
 `hc` runs programs and coding agents in terminals that stay alive after you leave.
 Agents can start other agents, send them work, and hear back; you can attach to any terminal and take over.
 
 Core draws nothing. Use it from your shell, an agent, or your own app.
 
-## Install
+## Build
 
-Linux and macOS:
+This fork has no release host. Build from a checkout:
 
 ```sh
-curl -fsSL https://releases.herdr.dev/core/install.sh | sh
+cargo build --release -p tunafin-core
 ```
 
-Windows (PowerShell):
+The installers and `hc update` work only when `TUNAFIN_RELEASES_URL` names a
+host serving the release manifests.
 
-```powershell
-powershell -c "irm https://releases.herdr.dev/core/install.ps1 | iex"
-```
-
-Builds are available for Linux and macOS on x86_64 and aarch64, and Windows on x86_64.
+Targets are Linux and macOS on x86_64 and aarch64, and Windows on x86_64.
 Linux builds are static. On Windows, templates and quoted shell commands need `sh` on PATH, such as Git for Windows provides.
 
-Run `hc update` to update. Running terminals keep running.
+Running terminals keep running across an update.
 When a command or app starts a stopped core, Linux and macOS load exports from
 your non-interactive login shell, including macOS `.zprofile` settings. Login
 PATH takes precedence. Directories available only in the calling shell are
@@ -32,7 +29,7 @@ use the user and system environment, including PATH.
 
 Updates and `hc server restart` keep the running core's environment.
 Use `hc server start` for a stopped core or `hc server restart --fresh` to
-adopt the environment of a shell outside Herdr.
+adopt the environment of a shell outside Tunafin.
 An update that starts the replacement implicitly without a saved environment
 uses the platform defaults.
 
@@ -75,8 +72,8 @@ saves nothing starts blank.
 
 With no program, `hc run --bg` starts the machine's shell: `$SHELL` (or
 `/bin/sh`) on Unix, PowerShell 7 on Windows if available, else Windows PowerShell.
-Override it in `~/.config/herdr-core/config.toml` (Windows:
-`%APPDATA%\herdr-core\config.toml`, or `$XDG_CONFIG_HOME/herdr-core/config.toml`
+Override it in `~/.config/tunafin-core/config.toml` (Windows:
+`%APPDATA%\tunafin-core\config.toml`, or `$XDG_CONFIG_HOME/tunafin-core/config.toml`
 when set):
 
 ```toml
@@ -175,11 +172,18 @@ For agents, use `hc --skill`.
 
 ## Build from source
 
-You need Rust, Zig 0.16, and just. CI pins the Rust version in [.github/workflows/ci.yml](.github/workflows/ci.yml).
+You need Rust, Zig 0.16, and just. The root workflow pins the Rust version in [.github/workflows/ci.yml](../.github/workflows/ci.yml).
+
+From the repository root, fetch the Ghostty submodule:
 
 ```sh
-git submodule update --init --depth 1
-cargo build --locked -p herdr-core
+git submodule update --init --depth 1 vendor/ghostty
+```
+
+Then in `core/`:
+
+```sh
+cargo build --locked -p tunafin-core
 just check
 ```
 

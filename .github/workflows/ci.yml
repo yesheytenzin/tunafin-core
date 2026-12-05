@@ -120,7 +120,7 @@ jobs:
           # Full-screen scrolling tests are disabled on macOS CI because runner timing is unreliable.
           only=()
           if [ "${{ matrix.os }}" = macos ]; then
-            for t in crates/herdr-core/tests/*.rs; do
+            for t in crates/tunafin-core/tests/*.rs; do
               name=$(basename "$t" .rs)
               [ "$name" = stitch ] || only+=(--test "$name")
             done

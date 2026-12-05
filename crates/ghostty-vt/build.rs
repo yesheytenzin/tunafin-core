@@ -6,9 +6,9 @@ use std::process::Command;
 fn main() {
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
     let src = manifest
-        .join("../../vendor/ghostty")
+        .join("../../../vendor/ghostty")
         .canonicalize()
-        .expect("vendor/ghostty missing: run `git submodule update --init --depth 1`");
+        .expect("vendor/ghostty missing: run `git submodule update --init --depth 1 vendor/ghostty`");
     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap());
     for path in ["src", "build.zig", "build.zig.zon", "include"] {
         println!("cargo:rerun-if-changed={}", src.join(path).display());
