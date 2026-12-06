@@ -2,6 +2,7 @@
 //! params and results are in `api/types.rs`; `run` and the waits have their
 //! own files.
 
+use crate::chats::{Chat, Delegation, Event, FoundMessage, Message, ModelOption, PromptReply, QueuedPrompt};
 use crate::holder_proto as proto;
 use crate::rpc::{RpcError, methods};
 use crate::runtime::{Core, now_ms};
@@ -29,10 +30,12 @@ pub const FINISHED_LINES: usize = 1000;
 /// Terminal identity variables replaced by the core's defaults unless explicitly overridden.
 pub const IDENTITY_VARS: &[&str] = &["TERM", "TERM_PROGRAM", "TERM_PROGRAM_VERSION", "COLORTERM"];
 
+mod chats;
 mod doc;
 mod put;
 mod run;
 mod types;
+use chats::*;
 use doc::*;
 use put::*;
 pub use put::{begin_read, forget_puts};
@@ -171,6 +174,105 @@ methods! { Ctx<'_>;
     "machine.rm" => machine_rm, MachineParams => RemoveResult,
         "Forget a machine. Its terminals keep running there.",
         errors ["machine_unknown"];
+    "chat.list" => chat_list, ChatListParams => Vec<Chat>,
+        "Chats, newest activity first; archived ones only with `include_archived`.",
+        errors ["internal"];
+    "chat.get" => chat_get, ChatIdParams => Option<Chat>,
+        "One chat, or null.",
+        errors ["internal"];
+    "chat.threads" => chat_threads, ChatListParams => Vec<Chat>,
+        "Chats in creation order, for a thread list.",
+        errors ["internal"];
+    "chat.children" => chat_children, ChatParams => Vec<Chat>,
+        "Chats delegated from this one.",
+        errors ["internal"];
+    "chat.events" => chat_events, ChatEventsParams => Vec<Event>,
+        "Events after a cursor, oldest first.",
+        errors ["internal"];
+    "chat.messages" => chat_messages, ChatMessagesParams => Vec<Message>,
+        "The newest messages of a chat, oldest first.",
+        errors ["internal"];
+    "chat.state" => chat_state, ChatParams => serde_json::Value,
+        "Cursor, running turn, outcome, status and queue length.",
+        errors ["internal"];
+    "chat.new" => chat_new, ChatNewParams => Chat,
+        "Create a chat in a workspace and working directory.",
+        errors ["invalid_params", "internal"];
+    "chat.prompt" => chat_prompt, ChatPromptParams => PromptReply,
+        "Send a prompt: start a turn, steer the running one when the agent can, else queue it.",
+        errors ["not_found", "invalid_params", "internal"];
+    "chat.interrupt" => chat_interrupt, ChatParams => bool,
+        "Ask the running turn to stop; false when nothing runs.",
+        errors ["internal"];
+    "chat.cancel" => chat_cancel, ChatCancelParams => Vec<String>,
+        "Stop a chat and optionally its delegated children, and clear queued prompts.",
+        errors ["invalid_params", "internal"];
+    "chat.set_agent" => chat_set_agent, ChatAgentParams => Chat,
+        "Change the chat's agent.",
+        errors ["not_found", "invalid_params", "internal"];
+    "chat.set_model" => chat_set_model, ChatSetModelParams => Chat,
+        "Change the chat's model.",
+        errors ["not_found", "internal"];
+    "chat.set_permission" => chat_set_permission, ChatSetPermissionParams => Chat,
+        "Change the chat's permission mode.",
+        errors ["not_found", "internal"];
+    "chat.set_effort" => chat_set_effort, ChatSetEffortParams => Chat,
+        "Change the chat's thinking effort.",
+        errors ["not_found", "internal"];
+    "chat.delegate" => chat_delegate, ChatDelegateParams => Chat,
+        "Start a child chat for a task on the parent's turn; optionally in its own worktree.",
+        errors ["not_found", "invalid_params", "internal"];
+    "chat.delegate_many" => chat_delegate_many, ChatDelegateManyParams => Vec<Chat>,
+        "Start several child chats for one parent turn.",
+        errors ["not_found", "invalid_params", "internal"];
+    "chat.delegations" => chat_delegations, ChatDelegationsParams => Vec<Delegation>,
+        "Delegations, all or for one parent chat.",
+        errors ["internal"];
+    "chat.task_status" => chat_task_status, ChatTaskParams => serde_json::Value,
+        "A delegated task's thread, status, work state and result.",
+        errors ["not_found", "internal"];
+    "chat.queue" => chat_queue, ChatParams => Vec<QueuedPrompt>,
+        "Prompts waiting for the chat.",
+        errors ["internal"];
+    "chat.unqueue" => chat_unqueue, ChatUnqueueParams => bool,
+        "Remove a queued prompt; false when it is not there.",
+        errors ["internal"];
+    "chat.wait" => chat_wait, ChatWaitParams => serde_json::Value,
+        "Wait until the chat is not running, or the timeout is a check-in.",
+        errors ["not_found", "internal"];
+    "chat.thread_wait" => chat_thread_wait, ChatThreadWaitParams => serde_json::Value,
+        "Wait for one turn to finish, or like chat.wait without a run.",
+        errors ["not_found", "internal"];
+    "chat.thread_read" => chat_thread_read, ChatThreadReadParams => serde_json::Value,
+        "A chat's state, recent messages or activity, paged from the newest.",
+        errors ["not_found", "internal"];
+    "chat.transfer" => chat_transfer, ChatTransferParams => Chat,
+        "Fork a chat with its transcript, or merge a child's reply back.",
+        errors ["not_found", "invalid_params", "internal"];
+    "chat.configure" => chat_configure, ChatConfigureParams => Chat,
+        "Set agent, model, permission or effort in one call.",
+        errors ["not_found", "invalid_params", "internal"];
+    "chat.organize" => chat_organize, ChatOrganizeParams => Chat,
+        "Pin, archive, settle, mark unread or snooze a chat.",
+        errors ["not_found", "internal"];
+    "chat.agents" => chat_agents, Empty => Vec<serde_json::Value>,
+        "Agent adapters with install state, models, steering and effort levels.",
+        errors ["internal"];
+    "chat.models" => chat_models, ChatModelsParams => Vec<String>,
+        "An agent's model ids, optionally probing its CLI.",
+        errors ["invalid_params", "internal"];
+    "chat.model_options" => chat_model_options, ChatModelsParams => Vec<ModelOption>,
+        "An agent's models with labels and context sizes.",
+        errors ["invalid_params", "internal"];
+    "chat.search" => chat_search, ChatSearchParams => Vec<FoundMessage>,
+        "Search message text across chats.",
+        errors ["internal"];
+    "chat.set_settings" => chat_set_settings, ChatSetSettingsParams => serde_json::Value,
+        "Apply the app's chat settings; only before the chats runtime first runs in this core.",
+        errors ["conflict", "invalid_params", "internal"];
+    "chat.import" => chat_import, ChatImportParams => ChatImportResult,
+        "One-time import of another chats database when this core has no chats; copies attachments too.",
+        errors ["invalid_params", "internal"];
     "rpc.discover" => rpc_discover, Empty => serde_json::Value,
         "The whole API as an OpenRPC document: every method with its params, result and errors in JSON Schema.",
         errors [];

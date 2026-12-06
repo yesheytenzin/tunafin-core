@@ -1,0 +1,7 @@
+{"type":"system","subtype":"init","cwd":"/work","session_id":"session-1","model":"claude-haiku","tools":["Read"]}
+{"type":"stream_event","event":{"type":"content_block_delta","delta":{"type":"thinking_delta","thinking":"Need one word"}}}
+{"type":"stream_event","event":{"type":"content_block_delta","delta":{"type":"text_delta","text":"po"}}}
+{"type":"stream_event","event":{"type":"content_block_delta","delta":{"type":"text_delta","text":"ng"}}}
+{"type":"assistant","session_id":"session-1","message":{"role":"assistant","content":[{"type":"text","text":"pong"},{"type":"tool_use","id":"tool-1","name":"Read","input":{"file_path":"/work/a"}}]}}
+{"type":"user","session_id":"session-1","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tool-1","content":"file body","is_error":false}]}}
+{"type":"result","subtype":"success","is_error":false,"session_id":"session-1","result":"pong","total_cost_usd":0.001,"usage":{"input_tokens":10,"output_tokens":2}}

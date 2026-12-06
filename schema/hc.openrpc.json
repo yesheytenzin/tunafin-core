@@ -29,6 +29,169 @@
         ],
         "type": "object"
       },
+      "AttachmentRequest": {
+        "properties": {
+          "bytes": {
+            "default": 0,
+            "format": "int64",
+            "type": "integer"
+          },
+          "mime": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "Chat": {
+        "properties": {
+          "agent": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "branch": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "depth": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "effort": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "machine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent_chat": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent_turn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "permission": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "settled_at": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "snoozed_until": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "space": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "status_at": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "unread": {
+            "type": "boolean"
+          },
+          "updated": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "space",
+          "title",
+          "agent",
+          "cwd",
+          "created",
+          "updated",
+          "archived",
+          "depth",
+          "kind",
+          "status",
+          "status_at",
+          "pinned",
+          "unread"
+        ],
+        "type": "object"
+      },
+      "ChatImportResult": {
+        "properties": {
+          "chats": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "imported": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "imported",
+          "chats"
+        ],
+        "type": "object"
+      },
       "Children": {
         "enum": [
           "any",
@@ -50,6 +213,155 @@
         "required": [
           "id",
           "name"
+        ],
+        "type": "object"
+      },
+      "DelegateTask": {
+        "properties": {
+          "agent": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "context": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isolation": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "task": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "task"
+        ],
+        "type": "object"
+      },
+      "Delegation": {
+        "properties": {
+          "agent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "child_chat": {
+            "type": "string"
+          },
+          "child_run": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "client_request": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "context": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "delivered": {
+            "type": "boolean"
+          },
+          "ended": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "isolation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent_chat": {
+            "type": "string"
+          },
+          "parent_turn": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "started": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "worktree": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "parent_chat",
+          "parent_turn",
+          "child_chat",
+          "created",
+          "status",
+          "delivered"
         ],
         "type": "object"
       },
@@ -140,6 +452,38 @@
         "type": "object"
       },
       "Empty": {
+        "type": "object"
+      },
+      "Event": {
+        "properties": {
+          "created": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cursor": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "payload": true,
+          "session": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "session",
+          "cursor",
+          "kind",
+          "payload",
+          "created"
+        ],
         "type": "object"
       },
       "ExecResult": {
@@ -303,6 +647,21 @@
           "name",
           "argv",
           "cwd"
+        ],
+        "type": "object"
+      },
+      "FoundMessage": {
+        "properties": {
+          "chat": {
+            "type": "string"
+          },
+          "message": {
+            "$ref": "#/components/schemas/Message"
+          }
+        },
+        "required": [
+          "chat",
+          "message"
         ],
         "type": "object"
       },
@@ -687,6 +1046,246 @@
         ],
         "type": "object"
       },
+      "Message": {
+        "properties": {
+          "consumed": {
+            "type": "boolean"
+          },
+          "cost": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "created": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "type": "array"
+          },
+          "role": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tokens": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "turn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "turn",
+          "role",
+          "parts",
+          "status",
+          "created",
+          "consumed"
+        ],
+        "type": "object"
+      },
+      "ModelOption": {
+        "properties": {
+          "context": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "type": "object"
+      },
+      "Part": {
+        "oneOf": [
+          {
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "type": {
+                "const": "text",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "type": {
+                "const": "thinking",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "call_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "input": true,
+              "name": {
+                "type": "string"
+              },
+              "output": true,
+              "status": {
+                "type": "string"
+              },
+              "type": {
+                "const": "tool",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "input",
+              "status"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "patch": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "type": {
+                "const": "diff",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "path",
+              "patch"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "mime": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "type": {
+                "const": "file",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "path"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "const": "error",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "message"
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "type": {
+                "const": "divider",
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "PromptReply": {
+        "properties": {
+          "chat": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "queued": {
+            "type": "boolean"
+          },
+          "run": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "chat",
+          "queued",
+          "mode"
+        ],
+        "type": "object"
+      },
       "PutBeginResult": {
         "properties": {
           "transfer": {
@@ -728,6 +1327,38 @@
         "required": [
           "path",
           "bytes"
+        ],
+        "type": "object"
+      },
+      "QueuedPrompt": {
+        "properties": {
+          "attachments": {
+            "type": "string"
+          },
+          "chat": {
+            "type": "string"
+          },
+          "created": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "chat",
+          "text",
+          "attachments",
+          "mode",
+          "created"
         ],
         "type": "object"
       },
@@ -4294,6 +4925,1839 @@
         "name": "result",
         "schema": {
           "$ref": "#/components/schemas/RemoveResult"
+        }
+      }
+    },
+    {
+      "description": "Chats, newest activity first; archived ones only with `include_archived`.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.list",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Include archived chats.",
+          "name": "include_archived",
+          "required": false,
+          "schema": {
+            "default": false,
+            "description": "Include archived chats.",
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/Chat"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "One chat, or null.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.get",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Chat"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "description": "Chats in creation order, for a thread list.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.threads",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Include archived chats.",
+          "name": "include_archived",
+          "required": false,
+          "schema": {
+            "default": false,
+            "description": "Include archived chats.",
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/Chat"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Chats delegated from this one.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.children",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/Chat"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Events after a cursor, oldest first.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.events",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Return events after this cursor.",
+          "name": "after",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "description": "Return events after this cursor.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "At most this many events (default 200).",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 200,
+            "description": "At most this many events (default 200).",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/Event"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "The newest messages of a chat, oldest first.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.messages",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "At most this many messages, the newest (default 200).",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 200,
+            "description": "At most this many messages, the newest (default 200).",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Cursor, running turn, outcome, status and queue length.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.state",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      }
+    },
+    {
+      "description": "Create a chat in a workspace and working directory.",
+      "errors": [
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.new",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Agent key (default from settings).",
+          "name": "agent",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Agent key (default from settings).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Working directory.",
+          "name": "cwd",
+          "required": true,
+          "schema": {
+            "description": "Working directory.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Machine the chat runs on, when not this one.",
+          "name": "machine",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Machine the chat runs on, when not this one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Model id.",
+          "name": "model",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Model id.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Permission mode.",
+          "name": "permission",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Permission mode.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Workspace the chat belongs to.",
+          "name": "space",
+          "required": true,
+          "schema": {
+            "description": "Workspace the chat belongs to.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Chat title.",
+          "name": "title",
+          "required": true,
+          "schema": {
+            "description": "Chat title.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Send a prompt: start a turn, steer the running one when the agent can, else queue it.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.prompt",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Files to attach.",
+          "name": "attachments",
+          "required": false,
+          "schema": {
+            "default": [],
+            "description": "Files to attach.",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentRequest"
+            },
+            "type": "array"
+          }
+        },
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "`auto` steers a running turn when the agent can, else queues; `queue` always queues.",
+          "name": "mode",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "`auto` steers a running turn when the agent can, else queues; `queue` always queues.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Prompt text.",
+          "name": "text",
+          "required": true,
+          "schema": {
+            "description": "Prompt text.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/PromptReply"
+        }
+      }
+    },
+    {
+      "description": "Ask the running turn to stop; false when nothing runs.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.interrupt",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "description": "Stop a chat and optionally its delegated children, and clear queued prompts.",
+      "errors": [
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.cancel",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Also stop its delegated children.",
+          "name": "descendants",
+          "required": false,
+          "schema": {
+            "default": false,
+            "description": "Also stop its delegated children.",
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Change the chat's agent.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.set_agent",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Agent key.",
+          "name": "agent",
+          "required": true,
+          "schema": {
+            "description": "Agent key.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Change the chat's model.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.set_model",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Model id; omit to use the agent's default.",
+          "name": "model",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Model id; omit to use the agent's default.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Change the chat's permission mode.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.set_permission",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Permission mode; omit to use the default.",
+          "name": "permission",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Permission mode; omit to use the default.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Change the chat's thinking effort.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.set_effort",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Thinking effort; omit to use the agent's default.",
+          "name": "effort",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Thinking effort; omit to use the agent's default.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Start a child chat for a task on the parent's turn; optionally in its own worktree.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.delegate",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Agent key (default: the parent's).",
+          "name": "agent",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Agent key (default: the parent's).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Idempotency key: the same request returns the same child.",
+          "name": "client_request",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Idempotency key: the same request returns the same child.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "`none` or `transfer`.",
+          "name": "context",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "`none` or `transfer`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "`shared` or `worktree`.",
+          "name": "isolation",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "`shared` or `worktree`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Model id.",
+          "name": "model",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Model id.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Turn the delegation started from.",
+          "name": "parent_turn",
+          "required": true,
+          "schema": {
+            "description": "Turn the delegation started from.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Permission mode for the child (default: the parent's).",
+          "name": "permission",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Permission mode for the child (default: the parent's).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Task for the child.",
+          "name": "task",
+          "required": true,
+          "schema": {
+            "description": "Task for the child.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Child title (default: the task's first line).",
+          "name": "title",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Child title (default: the task's first line).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Give the child its own git worktree.",
+          "name": "worktree",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Give the child its own git worktree.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Start several child chats for one parent turn.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.delegate_many",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Turn the delegations start from.",
+          "name": "parent_turn",
+          "required": true,
+          "schema": {
+            "description": "Turn the delegations start from.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Tasks, one child each.",
+          "name": "tasks",
+          "required": true,
+          "schema": {
+            "description": "Tasks, one child each.",
+            "items": {
+              "$ref": "#/components/schemas/DelegateTask"
+            },
+            "type": "array"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/Chat"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Delegations, all or for one parent chat.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.delegations",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Only this parent's delegations.",
+          "name": "parent",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Only this parent's delegations.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/Delegation"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "A delegated task's thread, status, work state and result.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.task_status",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Delegation id, child chat id or child turn id.",
+          "name": "task",
+          "required": true,
+          "schema": {
+            "description": "Delegation id, child chat id or child turn id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      }
+    },
+    {
+      "description": "Prompts waiting for the chat.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.queue",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/QueuedPrompt"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Remove a queued prompt; false when it is not there.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.unqueue",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Queued prompt id.",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "description": "Queued prompt id.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "description": "Wait until the chat is not running, or the timeout is a check-in.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.wait",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Milliseconds to wait (default 600000; 0 means that default).",
+          "name": "timeout_ms",
+          "required": false,
+          "schema": {
+            "default": 600000,
+            "description": "Milliseconds to wait (default 600000; 0 means that default).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      }
+    },
+    {
+      "description": "Wait for one turn to finish, or like chat.wait without a run.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.thread_wait",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Turn id; without it this waits like `chat.wait`.",
+          "name": "run",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Turn id; without it this waits like `chat.wait`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Milliseconds to wait (default 600000; 0 means that default).",
+          "name": "timeout_ms",
+          "required": false,
+          "schema": {
+            "default": 600000,
+            "description": "Milliseconds to wait (default 600000; 0 means that default).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      }
+    },
+    {
+      "description": "A chat's state, recent messages or activity, paged from the newest.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.thread_read",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Page size (default 20 for messages and activity).",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Page size (default 20 for messages and activity).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Start this far back from the newest.",
+          "name": "offset",
+          "required": false,
+          "schema": {
+            "default": 0,
+            "description": "Start this far back from the newest.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        {
+          "description": "`messages`, `activity`, `state` or `result`.",
+          "name": "view",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "`messages`, `activity`, `state` or `result`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      }
+    },
+    {
+      "description": "Fork a chat with its transcript, or merge a child's reply back.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.transfer",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Fork from this turn.",
+          "name": "at",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Fork from this turn.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Source chat.",
+          "name": "from",
+          "required": true,
+          "schema": {
+            "description": "Source chat.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "`fork` or `merge_back`.",
+          "name": "mode",
+          "required": true,
+          "schema": {
+            "description": "`fork` or `merge_back`.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Target chat for `merge_back`.",
+          "name": "to",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Target chat for `merge_back`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Set agent, model, permission or effort in one call.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.configure",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Agent key.",
+          "name": "agent",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Agent key.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Thinking effort.",
+          "name": "effort",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Thinking effort.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Model id.",
+          "name": "model",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Model id.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Permission mode.",
+          "name": "permission",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Permission mode.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Pin, archive, settle, mark unread or snooze a chat.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "not_found"
+          },
+          "message": "not_found"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.organize",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Archived.",
+          "name": "archived",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Archived.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Chat id.",
+          "name": "chat",
+          "required": true,
+          "schema": {
+            "description": "Chat id.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Pinned.",
+          "name": "pinned",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Pinned.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Settled.",
+          "name": "settled",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Settled.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Wake time in milliseconds; 0 clears it.",
+          "name": "snoozed_until",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Wake time in milliseconds; 0 clears it.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        {
+          "description": "Unread.",
+          "name": "unread",
+          "required": false,
+          "schema": {
+            "default": null,
+            "description": "Unread.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Chat"
+        }
+      }
+    },
+    {
+      "description": "Agent adapters with install state, models, steering and effort levels.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.agents",
+      "paramStructure": "by-name",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": true,
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "An agent's model ids, optionally probing its CLI.",
+      "errors": [
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.models",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Agent key.",
+          "name": "agent",
+          "required": true,
+          "schema": {
+            "description": "Agent key.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Probe the CLI instead of using the cache.",
+          "name": "refresh",
+          "required": false,
+          "schema": {
+            "default": false,
+            "description": "Probe the CLI instead of using the cache.",
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "An agent's models with labels and context sizes.",
+      "errors": [
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.model_options",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "Agent key.",
+          "name": "agent",
+          "required": true,
+          "schema": {
+            "description": "Agent key.",
+            "type": "string"
+          }
+        },
+        {
+          "description": "Probe the CLI instead of using the cache.",
+          "name": "refresh",
+          "required": false,
+          "schema": {
+            "default": false,
+            "description": "Probe the CLI instead of using the cache.",
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/ModelOption"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Search message text across chats.",
+      "errors": [
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.search",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "At most this many results (default 200).",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "default": 200,
+            "description": "At most this many results (default 200).",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        {
+          "description": "Text to look for.",
+          "name": "query",
+          "required": true,
+          "schema": {
+            "description": "Text to look for.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "items": {
+            "$ref": "#/components/schemas/FoundMessage"
+          },
+          "type": "array"
+        }
+      }
+    },
+    {
+      "description": "Apply the app's chat settings; only before the chats runtime first runs in this core.",
+      "errors": [
+        {
+          "code": -32000,
+          "data": {
+            "kind": "conflict"
+          },
+          "message": "conflict"
+        },
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.set_settings",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "The app's orchestrator settings snapshot.",
+          "name": "settings",
+          "required": true,
+          "schema": {
+            "description": "The app's orchestrator settings snapshot."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      }
+    },
+    {
+      "description": "One-time import of another chats database when this core has no chats; copies attachments too.",
+      "errors": [
+        {
+          "code": -32602,
+          "data": {
+            "kind": "invalid_params"
+          },
+          "message": "invalid_params"
+        },
+        {
+          "code": -32603,
+          "data": {
+            "kind": "internal"
+          },
+          "message": "internal"
+        }
+      ],
+      "name": "chat.import",
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "description": "The old chat database to read.",
+          "name": "path",
+          "required": true,
+          "schema": {
+            "description": "The old chat database to read.",
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/ChatImportResult"
         }
       }
     },

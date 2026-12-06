@@ -35,6 +35,9 @@ pub struct Config {
     /// timeout on top), and to send anything at all before its line is
     /// given up and dialed again (default 30).
     pub machine_timeout: Option<f64>,
+    /// Chat threads: defaults, agent adapters and limits.
+    #[serde(default)]
+    pub chats: crate::chats::Settings,
 }
 
 fn seconds<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<Duration>, D::Error> {

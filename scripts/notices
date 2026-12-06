@@ -23,7 +23,13 @@ jq -r '.packages[] | select(.source != null) | "\(.name) \(.version)\t\(.license
         printf '\n==== %s (%s)\n\n' "$crate" "$license"
         find "$dir" -maxdepth 1 -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) | LC_ALL=C sort >"$work/licenses"
         if [ ! -s "$work/licenses" ]; then
-            echo "error: $crate has no license text; add an explicit notice before shipping" >&2
+            override="distribution/notices/registry/$crate.txt"
+            if [ -f "$override" ]; then
+                printf '\n--- LICENSE\n\n'
+                tr -d '\r' <"$override"
+                continue
+            fi
+            echo "error: $crate has no license text; add an explicit notice to distribution/notices/registry/$crate.txt" >&2
             exit 1
         fi
         while IFS= read -r file; do

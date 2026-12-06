@@ -864,3 +864,317 @@ pub struct RunResult {
 pub struct TemplatesResult {
     pub templates: Vec<crate::templates::TemplateInfo>,
 }
+
+fn chat_limit() -> usize {
+    200
+}
+
+fn chat_wait_ms() -> u64 {
+    600_000
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatListParams {
+    /// Include archived chats.
+    #[serde(default)]
+    pub include_archived: bool,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatIdParams {
+    /// Chat id.
+    pub id: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatParams {
+    /// Chat id.
+    pub chat: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatEventsParams {
+    /// Chat id.
+    pub chat: String,
+    /// Return events after this cursor.
+    #[serde(default)]
+    pub after: i64,
+    /// At most this many events (default 200).
+    #[serde(default = "chat_limit")]
+    pub limit: usize,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatMessagesParams {
+    /// Chat id.
+    pub chat: String,
+    /// At most this many messages, the newest (default 200).
+    #[serde(default = "chat_limit")]
+    pub limit: usize,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatNewParams {
+    /// Workspace the chat belongs to.
+    pub space: String,
+    /// Machine the chat runs on, when not this one.
+    #[serde(default)]
+    pub machine: Option<String>,
+    /// Chat title.
+    pub title: String,
+    /// Agent key (default from settings).
+    #[serde(default)]
+    pub agent: Option<String>,
+    /// Model id.
+    #[serde(default)]
+    pub model: Option<String>,
+    /// Permission mode.
+    #[serde(default)]
+    pub permission: Option<String>,
+    /// Working directory.
+    pub cwd: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatPromptParams {
+    /// Chat id.
+    pub chat: String,
+    /// Prompt text.
+    pub text: String,
+    /// Files to attach.
+    #[serde(default)]
+    pub attachments: Vec<crate::chats::AttachmentRequest>,
+    /// `auto` steers a running turn when the agent can, else queues; `queue` always queues.
+    #[serde(default)]
+    pub mode: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatCancelParams {
+    /// Chat id.
+    pub chat: String,
+    /// Also stop its delegated children.
+    #[serde(default)]
+    pub descendants: bool,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatAgentParams {
+    /// Chat id.
+    pub chat: String,
+    /// Agent key.
+    pub agent: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatSetModelParams {
+    /// Chat id.
+    pub chat: String,
+    /// Model id; omit to use the agent's default.
+    #[serde(default)]
+    pub model: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatSetPermissionParams {
+    /// Chat id.
+    pub chat: String,
+    /// Permission mode; omit to use the default.
+    #[serde(default)]
+    pub permission: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatSetEffortParams {
+    /// Chat id.
+    pub chat: String,
+    /// Thinking effort; omit to use the agent's default.
+    #[serde(default)]
+    pub effort: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatDelegateParams {
+    /// Turn the delegation started from.
+    pub parent_turn: String,
+    /// Task for the child.
+    pub task: String,
+    /// Agent key (default: the parent's).
+    #[serde(default)]
+    pub agent: Option<String>,
+    /// Model id.
+    #[serde(default)]
+    pub model: Option<String>,
+    /// Permission mode for the child (default: the parent's).
+    #[serde(default)]
+    pub permission: Option<String>,
+    /// Give the child its own git worktree.
+    #[serde(default)]
+    pub worktree: Option<bool>,
+    /// Child title (default: the task's first line).
+    #[serde(default)]
+    pub title: Option<String>,
+    /// `shared` or `worktree`.
+    #[serde(default)]
+    pub isolation: Option<String>,
+    /// `none` or `transfer`.
+    #[serde(default)]
+    pub context: Option<String>,
+    /// Idempotency key: the same request returns the same child.
+    #[serde(default)]
+    pub client_request: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatDelegateManyParams {
+    /// Turn the delegations start from.
+    pub parent_turn: String,
+    /// Tasks, one child each.
+    pub tasks: Vec<crate::chats::DelegateTask>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatDelegationsParams {
+    /// Only this parent's delegations.
+    #[serde(default)]
+    pub parent: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatTaskParams {
+    /// Delegation id, child chat id or child turn id.
+    pub task: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatUnqueueParams {
+    /// Chat id.
+    pub chat: String,
+    /// Queued prompt id.
+    pub id: String,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatWaitParams {
+    /// Chat id.
+    pub chat: String,
+    /// Milliseconds to wait (default 600000; 0 means that default).
+    #[serde(default = "chat_wait_ms")]
+    pub timeout_ms: u64,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatThreadWaitParams {
+    /// Chat id.
+    pub chat: String,
+    /// Turn id; without it this waits like `chat.wait`.
+    #[serde(default)]
+    pub run: Option<String>,
+    /// Milliseconds to wait (default 600000; 0 means that default).
+    #[serde(default = "chat_wait_ms")]
+    pub timeout_ms: u64,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatThreadReadParams {
+    /// Chat id.
+    pub chat: String,
+    /// `messages`, `activity`, `state` or `result`.
+    #[serde(default)]
+    pub view: Option<String>,
+    /// Page size (default 20 for messages and activity).
+    #[serde(default)]
+    pub limit: Option<usize>,
+    /// Start this far back from the newest.
+    #[serde(default)]
+    pub offset: usize,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatTransferParams {
+    /// Source chat.
+    pub from: String,
+    /// Target chat for `merge_back`.
+    #[serde(default)]
+    pub to: Option<String>,
+    /// `fork` or `merge_back`.
+    pub mode: String,
+    /// Fork from this turn.
+    #[serde(default)]
+    pub at: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatConfigureParams {
+    /// Chat id.
+    pub chat: String,
+    /// Agent key.
+    #[serde(default)]
+    pub agent: Option<String>,
+    /// Model id.
+    #[serde(default)]
+    pub model: Option<String>,
+    /// Permission mode.
+    #[serde(default)]
+    pub permission: Option<String>,
+    /// Thinking effort.
+    #[serde(default)]
+    pub effort: Option<String>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatOrganizeParams {
+    /// Chat id.
+    pub chat: String,
+    /// Pinned.
+    #[serde(default)]
+    pub pinned: Option<bool>,
+    /// Archived.
+    #[serde(default)]
+    pub archived: Option<bool>,
+    /// Settled.
+    #[serde(default)]
+    pub settled: Option<bool>,
+    /// Unread.
+    #[serde(default)]
+    pub unread: Option<bool>,
+    /// Wake time in milliseconds; 0 clears it.
+    #[serde(default)]
+    pub snoozed_until: Option<i64>,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatModelsParams {
+    /// Agent key.
+    pub agent: String,
+    /// Probe the CLI instead of using the cache.
+    #[serde(default)]
+    pub refresh: bool,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatSearchParams {
+    /// Text to look for.
+    pub query: String,
+    /// At most this many results (default 200).
+    #[serde(default = "chat_limit")]
+    pub limit: usize,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatSetSettingsParams {
+    /// The app's orchestrator settings snapshot.
+    pub settings: serde_json::Value,
+}
+
+#[derive(Deserialize, JsonSchema)]
+pub struct ChatImportParams {
+    /// The old chat database to read.
+    pub path: String,
+}
+
+#[derive(Serialize, JsonSchema)]
+pub struct ChatImportResult {
+    pub imported: bool,
+    pub chats: usize,
+}

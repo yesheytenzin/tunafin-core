@@ -124,7 +124,8 @@ pub fn openrpc(methods: Vec<Value>, defs: Map<String, Value>, version: &str, gen
                 .collect();
             let result = match m["name"].as_str() {
                 Some("rpc.discover") => json!({"$ref": "https://meta.open-rpc.org/"}),
-                _ => m["result"].clone(),
+                _ if m["result"].is_object() => m["result"].clone(),
+                _ => json!({}),
             };
             json!({
                 "name": m["name"], "description": m["description"], "paramStructure": "by-name",
